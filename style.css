@@ -1,0 +1,478 @@
+:root {
+  --bg1: #e8f8d8;
+  --bg2: #d4f0c0;
+  --card: #ffffff;
+  --accent: #7c9cf5;
+  --accent-dark: #5b7de8;
+  --empty: #e9edf5;
+  --board: #2f6b4f;
+  --board-frame: #8a5a3b;
+  --teacher: #f6b26b;
+  --text: #384252;
+  --shadow: 0 4px 14px rgba(80,100,150,0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* 상단 바: 제목 + 언어 토글 */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 12px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.9rem;
+  margin: 0;
+  color: #4a5a72;
+}
+
+.lang-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  color: #4a5a72;
+  border: 2px solid #cdd6e6;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(80,100,150,0.15);
+}
+.lang-toggle:hover { background: #f2f6ff; }
+.lang-toggle:active { transform: translateY(-50%) translateY(1px); }
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── 컨트롤 패널 ── */
+.panel {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 가로/세로 설정 + 자리 설정 버튼 그룹 */
+.grid-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.grid-setting .setting-row {
+  display: flex;
+  gap: 12px;
+}
+.grid-setting .btn-apply {
+  width: 100%;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7686;
+}
+
+.field input[type="number"] {
+  width: 90px;
+  padding: 9px 12px;
+  border: 2px solid #e2e8f2;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .2s;
+}
+.field input[type="number"]:focus { border-color: var(--accent); }
+
+.names-field { flex: 1 1 240px; }
+.names-field textarea {
+  width: 100%;
+  min-height: 74px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f2;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s;
+}
+.names-field textarea:focus { border-color: var(--accent); }
+.male-input:focus { border-color: #7aa7f0; }
+.female-input:focus { border-color: #f3a2c4; }
+
+/* 성별 그룹: 라벨 + 인원수 입력 한 줄 */
+.gender-group { gap: 8px; }
+.gender-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gender-head label { margin: 0; }
+.count-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #6b7686;
+  white-space: nowrap;
+}
+.count-box input[type="number"] {
+  width: 62px;
+  padding: 6px 8px;
+  border: 2px solid #e2e8f2;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .2s, background .2s;
+  box-shadow: 0 3px 8px rgba(80,100,150,0.18);
+}
+button:active { transform: translateY(1px); }
+
+.btn-apply { background: #a7d8b0; color: #235c34; }
+.btn-apply:hover { background: #93cf9e; }
+.btn-random { background: var(--accent); color: #fff; }
+.btn-random:hover { background: var(--accent-dark); }
+.btn-reset { background: #f4b6c2; color: #7a2b3c; }
+.btn-reset:hover { background: #efa1b1; }
+
+.warn {
+  color: #d64c5f;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 1.1em;
+  text-align: center;
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #8a94a6;
+  margin-top: -6px;
+}
+
+/* 성별 범례 */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: -8px;
+  font-size: 0.85rem;
+  color: #6b7686;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend .male-dot { background: #7aa7f0; }
+.legend .female-dot { background: #f3a2c4; }
+
+/* ── 교실 ── */
+.classroom {
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 26px 22px 30px;
+}
+
+/* 칠판: 상단 전체 */
+.board {
+  background: var(--board);
+  color: #eafff2;
+  border: 8px solid var(--board-frame);
+  border-radius: 10px;
+  padding: 20px 44px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.25);
+  text-align: center;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto 24px;
+}
+
+/* 교실 본체: 좌(문/선생님책상) · 중앙(자리) · 우(창문) */
+.room-body {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* 왼쪽 벽 */
+.left-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+.wall-spacer { flex: 1 1 auto; min-height: 20px; }
+
+/* 선생님 책상: 학생 책상 하나 크기 */
+.teacher {
+  background: var(--teacher);
+  color: #6b3d12;
+  border-radius: 14px;
+  padding: 6px;
+  width: 110px;
+  min-height: 62px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  font-size: 0.85rem;
+  word-break: keep-all;
+}
+
+/* 출입문 */
+.door {
+  width: 110px;
+  min-height: 70px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #c98a54, #b3743e);
+  border: 3px solid #96602f;
+  box-shadow: inset -6px 0 10px rgba(0,0,0,0.18), var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #4a2c12;
+  font-weight: 700;
+  font-size: 0.82rem;
+  position: relative;
+}
+/* 문 손잡이 */
+.door::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe08a;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.15);
+}
+.door-icon { font-size: 1.1rem; line-height: 1; }
+
+/* 오른쪽 벽: 앞문/뒷문 */
+.right-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  justify-content: center;
+  flex: 1 1 auto;
+  align-content: start;
+}
+
+/* 책상 = 상판(.top) + 의자(::after) 그림 */
+.desk {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 76px;
+  display: flex;
+  align-items: stretch;
+  padding-bottom: 15px;            /* 아래쪽 의자 공간 */
+  cursor: pointer;
+  user-select: none;
+  transition: transform .15s;
+  word-break: keep-all;
+}
+.desk:hover { transform: translateY(-3px); }
+
+/* 책상 상판 */
+.desk .top {
+  position: relative;
+  flex: 1 1 auto;
+  border-radius: 11px 11px 7px 7px;
+  background: var(--card);
+  border: 2px solid #c7d0e0;
+  box-shadow: 0 3px 7px rgba(80,100,150,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #33456b;
+}
+/* 상판 앞쪽 홈(책상 느낌) */
+.desk .top::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(80,100,150,0.12);
+}
+
+/* 의자 */
+.desk::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 54%;
+  height: 11px;
+  border-radius: 5px 5px 7px 7px;
+  background: #c6cfdd;
+  box-shadow: 0 2px 4px rgba(80,100,150,0.20), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* 선택된(사용하는) 빈 책상 */
+.desk.active .top {
+  border-color: var(--accent);
+  background: #f7faff;
+}
+
+/* 학생이 배정된 책상 */
+.desk.filled .top {
+  background: linear-gradient(135deg, #ffffff, #eef3ff);
+  border-color: var(--accent);
+  color: #33456b;
+  box-shadow: 0 4px 11px rgba(124,156,245,0.28);
+}
+
+/* 남학생 책상 (파랑) */
+.desk.filled.male .top {
+  background: linear-gradient(135deg, #ffffff, #e3edff);
+  border-color: #7aa7f0;
+  color: #274a86;
+}
+.desk.filled.male::after { background: #9dbcf3; }
+
+/* 여학생 책상 (분홍) */
+.desk.filled.female .top {
+  background: linear-gradient(135deg, #ffffff, #ffe6f0);
+  border-color: #f3a2c4;
+  color: #8a2d5c;
+}
+.desk.filled.female::after { background: #f3b6d0; }
+
+/* 해제된(빈자리): 책상·의자 없음 */
+.desk.disabled {
+  padding-bottom: 0;
+  opacity: 0.7;
+}
+.desk.disabled .top {
+  background: var(--empty);
+  border: 2px dashed #d3dae6;
+  color: #aeb7c6;
+  box-shadow: none;
+}
+.desk.disabled .top::before { display: none; }
+.desk.disabled::after { display: none; }
+.desk.disabled .num { display: none; }
+
+.desk .num {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  font-size: 0.62rem;
+  color: #9aa5b8;
+  font-weight: 700;
+}
+
+.desk .empty-label { font-size: 0.78rem; color: #aeb7c6; }
+
+/* 애니메이션: 페이드 + 뒤집기 */
+@keyframes flipIn {
+  0%   { transform: rotateY(90deg) scale(0.9); opacity: 0; }
+  60%  { transform: rotateY(-10deg) scale(1.02); opacity: 1; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+.desk.animate {
+  animation: flipIn .5s ease both;
+}
+
+.status {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: #6b7686;
+}
+
+@media (max-width: 720px) {
+  .room-body { gap: 10px; }
+  .teacher, .door { width: 84px; }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+  .board { padding: 16px 24px; font-size: 1rem; letter-spacing: 2px; }
+  .desk { min-height: 64px; padding-bottom: 12px; }
+  .desk .top { font-size: 0.8rem; }
+  .desk::after { height: 9px; }
+  .panel { padding: 16px; gap: 12px; }
+  /* 좁은 화면: 벽 요소를 얇게, 라벨 숨김 */
+  .room-body { gap: 6px; }
+  .teacher { width: 64px; font-size: 0.7rem; }
+  .door { width: 30px; min-height: 56px; }
+  .door .door-label { display: none; }
+  .door::after { right: 5px; }
+}
